@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width-device-width, initial-scale=1.0">
+    <title>App: Inclusión y Evaluación Docente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4d8e2' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .main-illustration {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Contenedor Principal -->
+    <div id="app-container" class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <!-- Pantalla de Bienvenida -->
+        <section id="welcome-screen" class="text-center">
+            
+            <div class="main-illustration mb-6">
+                <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="60" r="10" fill="#ffcc80"/><rect x="45" y="70" width="10" height="20" fill="#81c784"/><path d="M 40 55 Q 50 45, 60 55" stroke="#424242" stroke-width="1.5" fill="none"/>
+                  <circle cx="80" cy="60" r="10" fill="#ce93d8"/><rect x="75" y="70" width="10" height="20" fill="#64b5f6"/><path d="M 70 55 Q 80 48, 90 55" stroke="#424242" stroke-width="1.5" fill="none"/>
+                  <circle cx="110" cy="55" r="12" fill="#ef9a9a"/><rect x="104" y="67" width="12" height="25" fill="#fff176"/><path d="M 100 50 Q 110 40, 120 50" stroke="#424242" stroke-width="1.5" fill="none"/>
+                  <circle cx="140" cy="60" r="10" fill="#a1887f"/><rect x="135" y="70" width="10" height="20" fill="#ff8a65"/><path d="M 130 55 Q 140 48, 150 55" stroke="#424242" stroke-width="1.5" fill="none"/>
+                  <path d="M 30 95 L 80 95 L 80 85 C 80 75, 60 75, 60 85 L 60 95 Z" fill="#4fc3f7"/><path d="M 170 95 L 120 95 L 120 85 C 120 75, 140 75, 140 85 L 140 95 Z" fill="#4dd0e1"/><rect x="60" y="85" width="80" height="10" fill="#29b6f6"/>
+                </svg>
+            </div>
+
+            <div class="gradient-bg text-white p-8 rounded-2xl shadow-2xl relative">
+                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-white p-2 rounded-full shadow-lg">
+                    <svg class="w-12 h-12 text-purple-500" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.5-3.5h5v-2h-5v2zm0-3h5v-2h-5v2zm0-3h5v-2h-5v2z"/></svg>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 pt-4">Aprendiendo sobre Inclusión</h1>
+                <p class="text-lg md:text-xl mb-8">Una herramienta interactiva para docentes comprometidos.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <button onclick="showSection('study-zone')" class="card-hover bg-white p-8 rounded-2xl shadow-lg flex flex-col items-center justify-center text-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v11.494m-9-5.747h18" /><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 21.75h4.5a2.25 2.25 0 002.25-2.25v-15a2.25 2.25 0 00-2.25-2.25h-4.5a2.25 2.25 0 00-2.25 2.25v15a2.25 2.25 0 002.25 2.25z" /></svg>
+                    <h2 class="text-2xl font-bold text-gray-800">Zona de Estudio</h2>
+                    <p class="text-gray-600 mt-2">Explora conceptos clave.</p>
+                </button>
+                <button onclick="showSection('evaluation-zone')" class="card-hover bg-white p-8 rounded-2xl shadow-lg flex flex-col items-center justify-center text-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <h2 class="text-2xl font-bold text-gray-800">Zona de Evaluación</h2>
+                    <p class="text-gray-600 mt-2">Mide tus conocimientos.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Zona de Estudio -->
+        <section id="study-zone" class="hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Zona de Estudio: Inclusión</h2>
+                <button onclick="showSection('welcome-screen')" class="bg-indigo-500 text-white py-2 px-4 rounded-lg hover:bg-indigo-600 transition">Volver al Inicio</button>
+            </div>
+            
+            <div class="space-y-8">
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col md:flex-row items-center md:space-x-6">
+                    <div class="flex-shrink-0 mb-4 md:mb-0"><svg class="w-24 h-24 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m-7.5-2.962a3.75 3.75 0 015.25 0m-5.25 0a3.75 3.75 0 00-5.25 0M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" /></svg></div>
+                    <div><h3 class="text-xl font-semibold text-indigo-700 mb-2">1. ¿Qué es la Educación Inclusiva?</h3><p>La educación inclusiva garantiza que todos los estudiantes, sin importar sus habilidades, antecedentes o características, aprendan juntos en el mismo entorno. Se centra en valorar la diversidad y eliminar las barreras que impiden la participación y el aprendizaje.</p></div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col md:flex-row items-center md:space-x-6">
+                    <div class="flex-shrink-0 mb-4 md:mb-0"><svg class="w-24 h-24 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.311a14.994 14.994 0 01-4.5 0M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                    <div><h3 class="text-xl font-semibold text-purple-700 mb-2">2. Principios del Diseño Universal para el Aprendizaje (DUA)</h3><p class="mb-3">El DUA es un marco para diseñar currículos que sean accesibles para todos desde el principio. Se basa en tres principios clave que abordan el QUÉ, CÓMO y PORQUÉ del aprendizaje:</p><ul class="space-y-2"><li><strong>I. Múltiples formas de Representación (El QUÉ):</strong> Ofrecer la información en diversos formatos. En lugar de solo texto, usar videos, audios, diagramas o modelos interactivos.</li><li><strong>II. Múltiples formas de Acción y Expresión (El CÓMO):</strong> Permitir que los estudiantes demuestren lo que han aprendido de distintas maneras, como una presentación, un video o una maqueta.</li><li><strong>III. Múltiples formas de Implicación (El PORQUÉ):</strong> Conectar el aprendizaje con los intereses de los estudiantes para mantenerlos motivados, dando opciones y haciendo las tareas relevantes.</li></ul></div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md flex flex-col md:flex-row items-center md:space-x-6">
+                    <div class="flex-shrink-0 mb-4 md:mb-0"><svg class="w-24 h-24 text-teal-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                    <div><h3 class="text-xl font-semibold text-teal-700 mb-2">3. Evaluación Inclusiva</h3><p>Evaluar de forma inclusiva significa usar diferentes métodos para medir el progreso de cada estudiante, reconociendo sus fortalezas y necesidades. Se pueden usar portafolios, proyectos, observaciones y autoevaluaciones para obtener una imagen completa del aprendizaje.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Zona de Evaluación -->
+        <section id="evaluation-zone" class="hidden">
+             <div class="flex justify-between items-center mb-8"><h2 class="text-3xl font-bold">Zona de Evaluación</h2><button onclick="showSection('welcome-screen')" class="bg-indigo-500 text-white py-2 px-4 rounded-lg hover:bg-indigo-600 transition">Volver al Inicio</button></div>
+            <div id="registration-form-container" class="bg-white p-8 rounded-2xl shadow-lg max-w-lg mx-auto">
+                <h3 class="text-2xl font-bold text-center mb-6">Registro para la Evaluación</h3>
+                <form id="registration-form"><div class="mb-4"><label for="nombre" class="block text-gray-700 font-semibold mb-2">Nombre Completo</label><input type="text" id="nombre" name="nombre" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" required></div><div class="mb-6"><label for="curso" class="block text-gray-700 font-semibold mb-2">Curso / Asignatura</label><input type="text" id="curso" name="curso" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" required></div><button type="submit" class="w-full gradient-bg text-white font-bold py-3 px-4 rounded-lg hover:opacity-90 transition">Comenzar Evaluación</button></form>
+            </div>
+            <div id="quiz-container" class="hidden bg-white p-8 rounded-2xl shadow-lg"><form id="quiz-form"></form><button id="submit-quiz-btn" class="w-full mt-6 gradient-bg text-white font-bold py-3 px-4 rounded-lg hover:opacity-90 transition">Finalizar y Ver Resultados</button></div>
+        </section>
+
+        <!-- Pantalla de Feedback -->
+        <section id="feedback-screen" class="hidden text-center bg-white p-8 rounded-2xl shadow-lg">
+            <h3 class="text-3xl font-bold text-purple-600 mb-4">¡Evaluación Completada!</h3>
+            <p class="text-xl mb-2">Gracias, <span id="result-name" class="font-bold"></span>.</p>
+            <p class="text-lg mb-6">Tu puntuación final es:</p>
+            <div id="score-circle" class="w-32 h-32 mx-auto rounded-full flex items-center justify-center text-white text-4xl font-bold mb-6"><span id="final-score"></span></div>
+            <div id="score-details" class="text-lg font-semibold mb-4"></div>
+            <div id="feedback-text" class="text-lg bg-gray-100 p-4 rounded-lg mb-6"></div>
+            <div id="loading-spinner" class="hidden mx-auto border-4 border-t-4 border-gray-200 border-t-purple-600 rounded-full w-12 h-12 animate-spin"></div>
+            <p id="submission-status" class="mt-4 text-lg"></p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 mt-8">
+                <button onclick="showReview()" class="bg-purple-500 text-white py-2 px-6 rounded-lg hover:bg-purple-600 transition">Revisar Respuestas</button>
+                <button onclick="location.reload()" class="bg-indigo-500 text-white py-2 px-6 rounded-lg hover:bg-indigo-600 transition">Volver al Inicio</button>
+            </div>
+        </section>
+
+        <!-- Pantalla de Revisión -->
+        <section id="review-screen" class="hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Revisión de la Evaluación</h2>
+                <button onclick="showSection('feedback-screen')" class="bg-indigo-500 text-white py-2 px-4 rounded-lg hover:bg-indigo-600 transition">Volver a Resultados</button>
+            </div>
+            <div id="review-container" class="space-y-6"></div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzanNWLr0A70XEU0wx013aUlptdHYTgvbeweY9PWB8iWF_HJzmZj3bVazfsZbosmzpreg/exec'; // <-- URL INSERTADA
+
+        // --- DATOS DEL QUIZ ---
+        let quizData = [
+            { question: "¿Cuál es el objetivo principal de la educación inclusiva?", options: ["Agrupar a los estudiantes por habilidad.", "Garantizar que todos los estudiantes aprendan juntos, valorando la diversidad.", "Crear programas especiales solo para estudiantes con discapacidades.", "Enfocarse únicamente en el rendimiento académico."], answer: "Garantizar que todos los estudiantes aprendan juntos, valorando la diversidad." },
+            { question: "El 'Diseño Universal para el Aprendizaje' (DUA) se basa en:", options: ["Un único método de enseñanza para todos.", "Tres principios: múltiples formas de representación, expresión e implicación.", "Evaluar a todos los estudiantes con la misma prueba.", "Separar a los estudiantes que necesitan más apoyo."], answer: "Tres principios: múltiples formas de representación, expresión e implicación." },
+            { question: "Presentar información a través de textos, videos y audios corresponde al principio de DUA de:", options: ["Múltiples formas de acción y expresión.", "Múltiples formas de evaluación.", "Múltiples formas de implicación.", "Múltiples formas de representación."], answer: "Múltiples formas de representación." },
+            { question: "Una evaluación inclusiva se caracteriza por:", options: ["Usar una única prueba estandarizada para ser justos.", "Calificar a todos los estudiantes con la misma escala rígida.", "Utilizar diversos métodos para obtener una imagen completa del aprendizaje.", "Comparar constantemente a los estudiantes entre sí."], answer: "Utilizar diversos métodos para obtener una imagen completa del aprendizaje." },
+            { question: "¿Qué es una barrera para el aprendizaje y la participación?", options: ["La diversidad de los estudiantes.", "La falta de interés del estudiante.", "Cualquier factor en el entorno escolar que dificulte el acceso o el aprendizaje.", "La colaboración entre docentes."], answer: "Cualquier factor en el entorno escolar que dificulte el acceso o el aprendizaje." },
+            { question: "Permitir que un estudiante demuestre lo que sabe a través de un ensayo, una presentación oral o un dibujo es un ejemplo de:", options: ["Múltiples formas de acción y expresión.", "Múltiples formas de representación.", "Múltiples formas de implicación.", "Evaluación tradicional."], answer: "Múltiples formas de acción y expresión." },
+            { question: "El principio de 'múltiples formas de implicación' busca principalmente:", options: ["Hacer las clases más difíciles.", "Motivar y comprometer a los estudiantes en su aprendizaje.", "Asegurarse de que todos los estudiantes trabajen en silencio.", "Dar más tareas para hacer en casa."], answer: "Motivar y comprometer a los estudiantes en su aprendizaje." },
+            { question: "Un ejemplo de evaluación inclusiva NO es:", options: ["Un portafolio de trabajos del estudiante.", "Un proyecto grupal sobre un tema de interés.", "Una prueba de opción múltiple como único método de calificación.", "La observación directa del docente en el aula."], answer: "Una prueba de opción múltiple como único método de calificación." },
+            { question: "La inclusión se enfoca en:", options: ["La adaptación del estudiante al sistema escolar.", "La adaptación del sistema escolar para responder a la diversidad de los estudiantes.", "Crear aulas especiales para ciertos grupos.", "Ignorar las diferencias individuales."], answer: "La adaptación del sistema escolar para responder a la diversidad de los estudiantes." },
+            { question: "El DUA ayuda a los docentes a:", options: ["Etiquetar a los estudiantes más rápidamente.", "Diseñar un currículo flexible y accesible desde el inicio.", "Justificar la exclusión de algunos estudiantes.", "Simplificar el contenido al mínimo."], answer: "Diseñar un currículo flexible y accesible desde el inicio." }
+        ];
+        
+        // --- LÓGICA DE LA APLICACIÓN ---
+        let currentSection = 'welcome-screen';
+        let userData = { name: '', course: '' };
+        let randomizedQuizData = []; 
+        let userAnswers = [];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function showSection(sectionId) {
+            document.getElementById(currentSection).classList.add('hidden');
+            document.getElementById(sectionId).classList.remove('hidden');
+            currentSection = sectionId;
+            window.scrollTo(0, 0);
+        }
+
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            userData.name = document.getElementById('nombre').value;
+            userData.course = document.getElementById('curso').value;
+            showSection('evaluation-zone');
+            document.getElementById('registration-form-container').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            loadQuiz();
+        });
+
+        function loadQuiz() {
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.innerHTML = '';
+            randomizedQuizData = shuffleArray(JSON.parse(JSON.stringify(quizData)));
+            randomizedQuizData.forEach((item, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.classList.add('mb-6');
+                let shuffledOptions = shuffleArray(item.options);
+                let optionsHTML = '';
+                shuffledOptions.forEach(option => {
+                    optionsHTML += `<label class="block bg-gray-100 p-3 rounded-lg hover:bg-indigo-100 cursor-pointer mb-2"><input type="radio" name="question${index}" value="${option}" class="mr-2" required> ${option}</label>`;
+                });
+                questionElement.innerHTML = `<p class="font-semibold mb-2">${index + 1}. ${item.question}</p>${optionsHTML}`;
+                quizForm.appendChild(questionElement);
+            });
+        }
+
+        document.getElementById('submit-quiz-btn').addEventListener('click', function() {
+            const form = document.getElementById('quiz-form');
+            if (!form.checkValidity()) {
+                alertCustom('Por favor, responde todas las preguntas antes de finalizar.');
+                return;
+            }
+
+            let correctAnswers = 0;
+            userAnswers = [];
+            randomizedQuizData.forEach((item, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const answer = selectedOption ? selectedOption.value : null;
+                userAnswers.push(answer);
+                if (answer === item.answer) {
+                    correctAnswers++;
+                }
+            });
+
+            const incorrectAnswers = randomizedQuizData.length - correctAnswers;
+            const finalScore = (correctAnswers / randomizedQuizData.length) * 100;
+            
+            displayFeedback(finalScore, correctAnswers, incorrectAnswers);
+            submitDataToSheet(finalScore, correctAnswers, incorrectAnswers);
+        });
+
+        function generateFeedback(score) {
+            if (score >= 90) {
+                return '¡Excelente! Demuestras un dominio sólido de los conceptos de inclusión y DUA. ¡Sigue aplicando estas estrategias!';
+            } else if (score >= 70) {
+                return '¡Muy bien! Tienes una buena base sobre evaluación inclusiva. Sigue explorando para fortalecer algunas áreas.';
+            } else {
+                return '¡Buen esfuerzo! Este es un tema complejo. Te recomendamos repasar la Zona de Estudio para afianzar los conceptos clave.';
+            }
+        }
+
+        function displayFeedback(score, correct, incorrect) {
+            showSection('feedback-screen');
+            document.getElementById('result-name').textContent = userData.name;
+            document.getElementById('final-score').textContent = `${Math.round(score)}%`;
+            document.getElementById('score-details').innerHTML = `<span class="text-green-600">Correctas: ${correct}</span> | <span class="text-red-600">Incorrectas: ${incorrect}</span>`;
+            document.getElementById('feedback-text').textContent = generateFeedback(score);
+            
+            const scoreCircle = document.getElementById('score-circle');
+            if (score >= 70) {
+                scoreCircle.className = 'w-32 h-32 mx-auto rounded-full flex items-center justify-center text-white text-4xl font-bold mb-6 bg-green-500';
+            } else if (score >= 50) {
+                scoreCircle.className = 'w-32 h-32 mx-auto rounded-full flex items-center justify-center text-white text-4xl font-bold mb-6 bg-yellow-500';
+            } else {
+                scoreCircle.className = 'w-32 h-32 mx-auto rounded-full flex items-center justify-center text-white text-4xl font-bold mb-6 bg-red-500';
+            }
+        }
+
+        function showReview() {
+            showSection('review-screen');
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            randomizedQuizData.forEach((item, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === item.answer;
+
+                let optionsHTML = '';
+                item.options.forEach(option => {
+                    let optionClass = 'bg-gray-100';
+                    if (option === item.answer) {
+                        optionClass = 'bg-green-200 border-green-500'; // Correcta
+                    } else if (option === userAnswer && !isCorrect) {
+                        optionClass = 'bg-red-200 border-red-500'; // Incorrecta seleccionada
+                    }
+                    optionsHTML += `<div class="p-3 rounded-lg border-2 ${optionClass}">${option}</div>`;
+                });
+
+                const reviewCard = `
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <p class="font-semibold mb-4">${index + 1}. ${item.question}</p>
+                        <div class="space-y-2">
+                            ${optionsHTML}
+                        </div>
+                        <div class="mt-4 text-sm">
+                            <p>Tu respuesta: <span class="font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'}">${userAnswer || 'No respondida'}</span></p>
+                            ${!isCorrect ? `<p>Respuesta correcta: <span class="font-bold text-green-700">${item.answer}</span></p>` : ''}
+                        </div>
+                    </div>
+                `;
+                reviewContainer.innerHTML += reviewCard;
+            });
+        }
+
+        function submitDataToSheet(score, correctas, incorrectas) {
+            if (!SCRIPT_URL) {
+                document.getElementById('submission-status').textContent = 'Conexión no configurada.';
+                document.getElementById('submission-status').style.color = 'orange';
+                return;
+            }
+
+            document.getElementById('loading-spinner').classList.remove('hidden');
+            document.getElementById('submission-status').textContent = 'Guardando resultados...';
+            
+            const formData = new FormData();
+            formData.append('nombre', userData.name);
+            formData.append('curso', userData.course);
+            formData.append('nota', Math.round(score));
+            formData.append('correctas', correctas);
+            formData.append('incorrectas', incorrectas);
+
+            fetch(SCRIPT_URL, { method: 'POST', body: formData})
+                .then(response => response.json())
+                .then(data => {
+                    if (data.result === 'success') {
+                        document.getElementById('submission-status').textContent = '¡Resultados guardados exitosamente!';
+                        document.getElementById('submission-status').style.color = 'green';
+                    } else {
+                        throw new Error(data.message || 'Error desconocido');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('submission-status').textContent = 'Error al guardar los resultados.';
+                    document.getElementById('submission-status').style.color = 'red';
+                })
+                .finally(() => {
+                     document.getElementById('loading-spinner').classList.add('hidden');
+                });
+        }
+        
+        function alertCustom(message) {
+            const alertBox = document.createElement('div');
+            alertBox.style.position = 'fixed';
+            alertBox.style.top = '20px';
+            alertBox.style.left = '50%';
+            alertBox.style.transform = 'translateX(-50%)';
+            alertBox.style.padding = '16px 24px';
+            alertBox.style.background = 'white';
+            alertBox.style.color = '#dc2626';
+            alertBox.style.border = '1px solid #f87171';
+            alertBox.style.borderRadius = '8px';
+            alertBox.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.1)';
+            alertBox.style.zIndex = '1000';
+            alertBox.textContent = message;
+            document.body.appendChild(alertBox);
+            setTimeout(() => {
+                alertBox.remove();
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
